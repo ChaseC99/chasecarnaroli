@@ -5,8 +5,6 @@
     <title>Chase Carnaroli</title>
     <script type="text/javascript">
       const redirects = {
-        "/resume": "/resume.pdf",
-
         // Keep the canonical project casing; nested paths must retain their casing too.
         "/blog": "https://blog.chase.link",
         "/boomp": "https://boomp.chase.link",
@@ -33,7 +31,7 @@
         "/sunsets": "https://chase.link/sunsets",
         "/super-contact-web": "https://super.contact",
         "/svg-playground": "https://chase.link/svg-playground",
-        "/tools": "https://tools.gchase.link",
+        "/tools": "https://tools.chase.link",
         "/TwinPeaksMountain-Website": "https://chase.link/TwinPeaksMountain-Website",
         "/valentine": "https://chase.link/valentine",
         "/volleybrawl": "https://volleybrawl.chase.link",
@@ -45,11 +43,13 @@
       const [page, ...rest] = pathname.slice(1).split("/");
       const target = redirects["/" + page];
 
-      window.location.replace(
-        target
-          ? [target, ...rest].join("/") + search + hash
-          : "https://www.chasecarnaroli.com"
-      );
+      if (/^\/resume\/?$/i.test(pathname)) {
+        window.location.replace("/resume.pdf" + search + hash);
+      } else if (target) {
+        window.location.replace([target, ...rest].join("/") + search + hash);
+      } else {
+        window.location.replace("https://www.chasecarnaroli.com");
+      }
     </script>
   </head>
 
