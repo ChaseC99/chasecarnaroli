@@ -5,14 +5,48 @@
     <title>Chase Carnaroli</title>
     <script type="text/javascript">
       const redirects = {
-        "resume": "resume.pdf"
-      }
-      
-      const path = window.location.pathname.substring(1).toLowerCase();
+        // Keep the canonical project casing; nested paths must retain their casing too.
+        "/blog": "https://blog.chase.link",
+        "/boomp": "https://boomp.chase.link",
+        "/boulette": "https://boulette.co",
+        "/budget-fyi": "https://budget.fyi",
+        "/bumpkin": "https://bumpkin.chase.link",
+        "/carnaroli-software": "https://carnaroli.software",
+        "/framer": "https://chase.link/framer",
+        "/ICS33-Grade-Viewer": "https://chase.link/ICS33-Grade-Viewer",
+        "/ios-design-atlas": "https://chase.link/ios-design-atlas",
+        "/katie": "https://katie.dance",
+        "/kozy": "https://chase.link/kozy",
+        "/LaundryRoom": "https://chase.link/LaundryRoom",
+        "/link": "https://chase.link",
+        "/mesa": "https://chase.link/mesa",
+        "/present": "https://chase.link/present",
+        "/pumpkin-spike-latte": "https://psl.chase.link",
+        "/qr-me-web": "https://qrme.contact",
+        "/r": "https://chase.link/r",
+        "/rrr-bday": "https://rrr.chase.link",
+        "/sf-chess-club": "https://sfchess.club",
+        "/spring-swings": "https://swings.chase.link",
+        "/suns-out": "https://sun.chase.link",
+        "/sunsets": "https://chase.link/sunsets",
+        "/super-contact-web": "https://super.contact",
+        "/svg-playground": "https://chase.link/svg-playground",
+        "/tools": "https://tools.chase.link",
+        "/TwinPeaksMountain-Website": "https://chase.link/TwinPeaksMountain-Website",
+        "/valentine": "https://chase.link/valentine",
+        "/volleybrawl": "https://volleybrawl.chase.link",
+        "/vote-guide": "https://vote.guide",
+        "/homevault": "https://chase.link/homevault"
+      };
 
-      const redirect = redirects[path];
-      if (redirect) {
-        window.location.replace(redirect);
+      const { pathname, search, hash } = window.location;
+      const [page, ...rest] = pathname.slice(1).split("/");
+      const target = redirects["/" + page];
+
+      if (/^\/resume\/?$/i.test(pathname)) {
+        window.location.replace("/resume.pdf" + search + hash);
+      } else if (target) {
+        window.location.replace([target, ...rest].join("/") + search + hash);
       } else {
         window.location.replace("https://www.chasecarnaroli.com");
       }
